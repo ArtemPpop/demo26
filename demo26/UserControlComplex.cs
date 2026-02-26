@@ -13,10 +13,10 @@ namespace demo26
 {
     public partial class UserControlComplex : UserControl
     {
-        private ResidentialComplex complex;  // ✅ Используем правильное имя сущности
+        private ResidentialComplex complex;  
         private MainForm mainForm;
 
-        // ✅ Конструктор принимает ResidentialComplex и MainForm
+    
         public UserControlComplex(ResidentialComplex _complex, MainForm _form)
         {
             InitializeComponent();
@@ -28,20 +28,16 @@ namespace demo26
 
         private void FillData()
         {
-            // ✅ Заполняем лейблы данными из сущности
             labelName.Text = complex.Name;
             labelCity.Text = $"Город: {complex.City}";
             labelStatus.Text = $"Статус: {complex.Status}";
 
-            // ✅ Считаем количество домов через БД (только неудаленные)
             using (var db = new Demo26Context())
             {
                 int housesCount = db.Houses
-                    .Count(h => h.Id == complex.Id && !h.IsDeleted);
+                .Count(h => h.ResidentialComplexId == complex.Id && !h.IsDeleted);
                 labelHouses.Text = $"Домов: {housesCount}";
             }
-
-            // ✅ Цвет статуса (по вашим значениям из БД)
             switch (complex.Status)
             {
                 case "план":
@@ -75,17 +71,16 @@ namespace demo26
 
             if (result == DialogResult.Yes)
             {
-                using (var db = new Demo26Context())  // ✅ Правильный контекст
+                using (var db = new Demo26Context()) 
                 {
-                    var item = db.ResidentialComplexes.Find(complex.Id);  // ✅ Правильное имя таблицы и поля
+                    var item = db.ResidentialComplexes.Find(complex.Id);  
                     if (item != null)
                     {
-                        // ✅ Мягкое удаление (устанавливаем флаг IsDeleted)
+
                         item.IsDeleted = true;
                         db.SaveChanges();
                     }
                 }
-                // ✅ Обновляем список на главной форме
                 mainForm.RefreshList();
             }
         }
@@ -101,7 +96,7 @@ namespace demo26
                         var item = db.ResidentialComplexes.Find(complex.Id);
                         if (item != null)
                         {
-                            // 🔒 Проверка бизнес-правила
+                            // Проверка бизнес-правила
                             if (form.comboBoxStatus.SelectedItem.ToString() == "план")
                             {
                                 bool hasSold = db.Apartments
@@ -116,7 +111,6 @@ namespace demo26
                                 }
                             }
 
-                            // Обновляем поля
                             item.Name = form.textBoxName.Text.Trim();
                             item.City = form.textBoxCity.Text.Trim();
                             item.Status = form.comboBoxStatus.SelectedItem.ToString();

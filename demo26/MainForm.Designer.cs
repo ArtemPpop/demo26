@@ -28,23 +28,14 @@
         /// </summary>
         private void InitializeComponent()
         {
-            panel1 = new Panel();
             labelUser = new Label();
             button1 = new Button();
             comboBox1 = new ComboBox();
             label1 = new Label();
             label2 = new Label();
             textBox1 = new TextBox();
+            flowLayoutPanel1 = new FlowLayoutPanel();
             SuspendLayout();
-            // 
-            // panel1
-            // 
-            panel1.AutoScroll = true;
-            panel1.Dock = DockStyle.Left;
-            panel1.Location = new Point(0, 0);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(596, 500);
-            panel1.TabIndex = 0;
             // 
             // labelUser
             // 
@@ -53,7 +44,6 @@
             labelUser.Name = "labelUser";
             labelUser.Size = new Size(250, 40);
             labelUser.TabIndex = 1;
-            labelUser.Text = "Пользователь";
             labelUser.TextAlign = ContentAlignment.MiddleCenter;
             // 
             // button1
@@ -64,6 +54,7 @@
             button1.TabIndex = 6;
             button1.Text = "Добавить ЖК";
             button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
             // 
             // comboBox1
             // 
@@ -85,26 +76,31 @@
             // 
             // label2
             // 
-            label2.AutoSize = true;
-            label2.Location = new Point(620, 140);
+            label2.Location = new Point(0, 0);
             label2.Name = "label2";
-            label2.Size = new Size(154, 15);
+            label2.Size = new Size(100, 23);
             label2.TabIndex = 4;
-            label2.Text = "Введите строку для поиска";
             // 
             // textBox1
             // 
-            textBox1.Location = new Point(620, 160);
+            textBox1.Location = new Point(0, 0);
             textBox1.Name = "textBox1";
-            textBox1.Size = new Size(220, 23);
+            textBox1.Size = new Size(100, 23);
             textBox1.TabIndex = 5;
+            // 
+            // flowLayoutPanel1
+            // 
+            flowLayoutPanel1.Location = new Point(0, 0);
+            flowLayoutPanel1.Name = "flowLayoutPanel1";
+            flowLayoutPanel1.Size = new Size(596, 487);
+            flowLayoutPanel1.TabIndex = 7;
             // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(900, 500);
-            Controls.Add(panel1);
+            ClientSize = new Size(893, 499);
+            Controls.Add(flowLayoutPanel1);
             Controls.Add(labelUser);
             Controls.Add(label1);
             Controls.Add(comboBox1);
@@ -124,6 +120,7 @@
         private Label label1;
         private Label label2;
         private TextBox textBox1;
+        private FlowLayoutPanel flowLayoutPanel1;
     }
 }
     #endregion
